@@ -9,7 +9,7 @@ Readyfix is a clickable web app for self-managing Ontario landlords. A tenant's 
 Claude. I built it as a single-page HTML/JS app published as a Claude artifact, with the live triage running through Claude's in-artifact AI.
 ## Prototype Link
 <!-- Paste the shareable URL -->[
-https://claude.ai/artifact/ELLtN8JcQZwUg5pnc98iNf](https://claude.ai/artifact/ELLtN8JcQZwUg5pnc98iNf)
+https://claude.ai/artifact/ELLtN8JcQZwUg5pnc98iNf
 ## AI Value Archetype
 <!-- Automator / Copilot / Oracle / Creator / Orchestrator -->
 Delegated agent with guardrails. The AI doesn't just advise; it does the work of a property manager inside limits the owner sets: dollar caps, safety rules, and RTA notice rules. A person only steps in when something crosses a limit.
