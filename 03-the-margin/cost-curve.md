@@ -24,7 +24,9 @@ I've defined one "user" as a self-managing landlord with about 4 units. The two 
 
 Field	Enter	Basis
 Avg AI requests / user / month	40	~0.5 repair requests per unit per month × 4 units = ~2 requests. Each takes ~15 AI calls (intake triage, tenant SMS back-and-forth, vendor pick, drafting, photo check, close-out) = ~30. Add ~10 for routine tenant questions and reminders.
+
 Blended cost per request	$0.03	A few thousand tokens per call, with routine calls sent to a cheaper model and emergencies to a stronger one, plus SMS and hosting overhead.
+
 Revenue per user / month	$48	$12/unit/month × 4 units. Leader tier only; the emergency add-on and take rate on vendor jobs are excluded.
 Non-AI COGS / user / month	$7	Roughly $2 for the SMS number and messages, $1 hosting/database, $3 support, $1 for vendor vetting and payment ops.
 
