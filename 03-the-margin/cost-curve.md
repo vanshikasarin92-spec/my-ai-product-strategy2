@@ -26,12 +26,12 @@ Add-on. With roughly 85–90% of landlords never using it, bundling it would rai
 
 | Cost Category | Per-User/Month | Notes |
 |--------------|----------------|-------|
-| Inference (primary model) | | |
-| Inference (cascading/triage) | | |
-| Infrastructure | | |
-| Data/storage | | |
-| Human-in-the-loop | | |
-| **Total AI COGS** | | |
+| Inference (primary model) |$0.50 |Stronger model for the jobs that need judgment: urgency and safety calls, diagnosis from photos, vendor pick, photo proof check. About 4 calls per ticket × 2 tickets = 8 calls × ~$0.06 (includes image input). |
+| Inference (cascading/triage) |$0.16 | Cheap, fast model for everything else: classifying incoming texts, tenant SMS replies, message drafts, reminders, close-out summaries. About 32 calls × ~$0.005. Anything uncertain or safety-related goes up to the primary model.|
+| Infrastructure |$0.30 |Backend functions and job queues, model routing and provider fallback, logging and monitoring, weekly eval runs against the 50-case safety test set. Shared costs spread over users. |
+| Data/storage | $0.10| Tenant photos and videos, asset history, vendor scorecards, timestamped audit trail for LTB evidence. About 0.5–1 GB per landlord per year, kept 7 years for tax and tribunal records.|
+| Human-in-the-loop |$0.50 |Human review of low-confidence triage (~10% of tickets) and photo-proof disputes. About 0.2 reviewed tickets × 5 min at ~$30/hr ≈ $0.50. Excludes 24/7 human emergency backup, which is the paid add-on. |
+| **Total AI COGS** | $1.56|About 3.3% of $48 revenue. Add the $7 non-AI COGS (SMS line, support, vendor ops) and total COGS is ~$8.56, for ~82% gross margin. |
 
 ## Cascading Strategy
 <!-- Cheap model → frontier model routing logic -->
