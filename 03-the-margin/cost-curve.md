@@ -19,6 +19,7 @@ About 10–15% of landlords (my estimate, to validate in the pilot). The ones wh
 
 Bundle or add-on
 Add-on. With roughly 85–90% of landlords never using it, bundling it would raise the base price for everyone and slow conversion on the Leader. Sell it as an optional monthly add-on, or a per-trip "Away Mode" pass for landlords going on vacation. Charge a per-incident fee on top so high-use landlords don't wipe out the margin.
+
 # Margin Calculator
 I've defined one "user" as a self-managing landlord with about 4 units. The two cost inputs are my estimates; the revenue input is anchored on competitor prices.
 
@@ -30,6 +31,23 @@ Blended cost per request	$0.03	A few thousand tokens per call, with routine call
 Revenue per user / month	$48	$12/unit/month × 4 units. Leader tier only; the emergency add-on and take rate on vendor jobs are excluded.
 
 Non-AI COGS / user / month	$7	Roughly $2 for the SMS number and messages, $1 hosting/database, $3 support, $1 for vendor vetting and payment ops.
+
+## Cost Model
+| Feature | Complexity | Tier | Cost/req | Volume | Weighted |
+|---|---|---|---|---|---|
+| Tenant SMS replies & drafting | Simple | Small | $0.004 | 75% | $0.003 |
+| Vendor pick & work order | Medium | Mid | $0.02 | 10% | $0.002 |
+| Photo diagnosis & safety triage | Complex | Frontier | $0.07 | 15% | $0.0105 |
+| **Blended** | | | | 100% | **~$0.016/req** |
+
+Per landlord (4 units, ~40 req/mo): ~$0.62/mo inference. Estimates, not measured.
+
+## Cascading Strategy
+- Triage model: small (e.g. Claude Haiku) sees every inbound message
+- Frontier model: e.g. Claude Opus for safety + vision; mid (e.g. Claude Sonnet) for work orders
+- Routing rule: escalate to frontier on photo/video, safety keywords, emergency/vital-service class, or triage confidence < 0.8; work orders to mid; never route down on a safety flag
+- Expected cascade ratio: 75% / 25% (10% mid, 15% frontier)
+- Watch: frontier share. If it climbs past ~25%, review the safety keyword list for false positives.
 
 # Cost Curve & Pricing Strategy
 
