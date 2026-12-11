@@ -56,12 +56,6 @@ Per landlord (4 units, ~40 req/mo): ~$0.62/mo inference. Estimates, not measured
 | Human-in-the-loop |$0.50 |Human review of low-confidence triage (~10% of tickets) and photo-proof disputes. About 0.2 reviewed tickets × 5 min at ~$30/hr ≈ $0.50. Excludes 24/7 human emergency backup, which is the paid add-on. |
 | **Total AI COGS** | $1.56|About 3.3% of $48 revenue. Add the $7 non-AI COGS (SMS line, support, vendor ops) and total COGS is ~$8.56, for ~82% gross margin. |
 
-| Feature | Complexity | Model Tier | Cost/Req | Volume % | Weighted |
-|---|---|---|---|---|---|
-| Tenant SMS replies & message drafting | Simple | Small | $0.004 | 75% | $0.003 |
-| Vendor pick & work order | Medium | Mid | $0.02 | 10% | $0.002 |
-| Photo diagnosis & safety triage | Complex | Frontier | $0.07 | 15% | $0.0105 |
-| **Blended** | | | | **100%** | **~$0.016/req** |
 
 ## Cascading Strategy
 <!-- Cheap model → frontier model routing logic -->
