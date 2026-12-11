@@ -66,20 +66,31 @@ Per landlord (4 units, ~40 req/mo): ~$0.62/mo inference. Estimates, not measured
 ## Pricing Model
 
 **Current pricing:**
+Current pricing: None yet (pre-launch). For comparison, traditional landlord software charges about $1–5/unit/month, and full-service property managers take 8–12% of rent.
 **Proposed AI pricing:**
+Proposed AI pricing:
+
+Core: $12/unit/month, covering AI triage, booking, payment held until photo proof, vendor scorecards, and up to 2 repair requests per unit per month.
+Pro (filler): +$4/unit/month for asset history and preventive reminders, warranty/insurance claims, LTB evidence export and the year-end tax package.
+Overage: $3 per repair request beyond 2 per unit per month, to protect margin on high-maintenance buildings.
+Away Mode (killer add-on): $29/month or a per-trip pass, plus $49 per human-handled emergency.
+
 **Model:** seat-based / usage-based / outcome-based / hybrid
-
+Model: Hybrid. A per-unit subscription (seat-like) with included usage, usage-based overage, and a per-incident component for the human add-on.
 ## Stress Tests
-
+Baseline: 4-unit landlord, $48 revenue, $1.56 AI COGS ($0.66 of it inference) + $7 non-AI COGS = $8.56 → 82.2% gross margin.
 | Scenario | Impact on Margin | Response |
 |----------|-----------------|----------|
-| Inference costs 3x | | |
-| Heaviest segment doubles | | |
-| Model provider raises prices 50% | | |
+| Inference costs 3x |Inference $0.66 → $1.98, so COGS rises to $9.88. GM 79.4% (−2.8 pts). | No price change. Tighten routing (keep frontier share ≤15%), cache repeat answers, move message drafting fully to the small model.|
+| Heaviest segment doubles |AI COGS $1.56 → $3.12 and support $3 → $6, so COGS is $13.12. GM 72.7% (−9.5 pts) for that segment. | Overage at $3 per request beyond 2/unit/month brings it back above 78%. Push preventive maintenance to cut repeat tickets. Keep human review only for low-confidence tickets.|
+| Model provider raises prices 50% |Inference $0.66 → $0.99, so COGS is $8.89. GM 81.5% (−0.7 pt). |Absorb it in the short term. Use the model abstraction and the 50-case eval set to move routine traffic to a second provider within days. |
 
 ## Board One-Pager
 <!-- Before/After: Old SaaS revenue vs. AI usage revenue for your product -->
 
 **Before (traditional SaaS):**
+Before (traditional SaaS): Landlord software at about $3/unit, so $12 per 4-unit landlord, at ~90% gross margin. That's ~$10.80 gross profit per landlord per month. It records maintenance; the landlord still does all the coordination.
 **After (AI-enabled):**
+After (AI-enabled): Readyfix at $12/unit, so $48 per landlord, at ~82% gross margin. That's ~$39.40 gross profit per landlord per month. It does the coordination itself: triage, booking, payment and compliance.
 **Net margin shift:**
+Net margin shift: Gross margin drops about 8 points (90% → 82%) because of AI and human-review costs. Gross profit per landlord rises about 3.6× ($10.80 → $39.40). Even the worst stress case (heavy users without overage) stays above 72%. The biggest margin risk is support and human-review cost, not model pricing.
