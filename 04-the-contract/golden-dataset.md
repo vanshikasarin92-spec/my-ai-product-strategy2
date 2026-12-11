@@ -36,6 +36,7 @@ Dataset health
 
 
 **Adversarial rows included:** __
+5 are adversarial (above the 3 minimum).
 **Coverage gaps identified by partner:**
 
 ## Confidence UX Design
