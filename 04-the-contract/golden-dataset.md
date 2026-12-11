@@ -53,6 +53,25 @@ Add Negative cases test whether the AI correctly says "not the landlord's job", 
 
 **User control surface:**
 
+**Approach:** Tiered confidence on every work order, with an evidence panel (tenant photo, asset history, vendor scorecard, RTA rule applied) and a human-in-the-loop trigger. Below 90% the landlord must approve, below 50% Readyfix asks the tenant for more information and a person reviews before anything is sent. Safety flags always override confidence.
+
+**Confident (>90%):** Full work order, with auto-booking allowed if the cost is within the owner's limit. Shows the evidence panel: tenant photo, likely cause with confidence %, asset history, why this vendor (first-time fix %, on-time %, cost vs. estimate), and the RTA rule applied. Messages go to the tenant in plain, certain language ("A plumber will arrive today 1–5 pm"). The landlord can still view, edit or cancel from the job record. Never auto-books if any safety flag is present (gas, sparks, burning smell, no heat), whatever the confidence.
+
+**Uncertain (50-90%):** Draft work order only, no auto-booking. The landlord gets one-tap Approve / Edit / Reject, with the uncertain part highlighted (e.g. "Cause unclear: supply line or toilet seal" or "Cost range wide: $450–900"). Shows the drivers behind the score and the top 2 vendor options side by side. Tenant gets hedged, holding-only text ("Thanks, we're reviewing this and will confirm a time within 2 hours"); no promised times or costs. If one photo or answer would raise confidence, ask the tenant for it first ("Can you send a photo of the area under the sink?").
+
+**Not confident (<50%):** No diagnosis, vendor pick or cost estimate. Shows what's missing (no photo, vague location, unclear whether it's the landlord's responsibility). Sends the tenant a targeted clarifying question and routes to the human review queue, with a target response time of 30 minutes. If the message contains any safety words (gas, smoke, spark, flood, no heat), treat it as an emergency anyway: send safety instructions immediately and alert the landlord. Low confidence never delays a safety response.
+
+**User control surface:** 
+
+Landlords set how much Readyfix does on its own using the auto-approve limits plus an "auto-book only above X% confidence" slider, with 90% as the default. The floor is fixed at 80%, and safety-flagged jobs never auto-book at any setting. Every work order has a "Why this?" panel showing urgency, the RTA rule applied, likely cause with confidence %, asset history, and the vendor's scorecard. Landlords can edit vendor, cost cap, urgency and messages before sending, or reject the work order, using one-tap labels: "wrong urgency," "wrong vendor," "cost off," "not my responsibility," "tone." Tenants can reply "not fixed" within 30 days to reopen a job. Every label, edit and close-out outcome is logged next to the AI's original output, re-ranks vendors weekly, and is added to the golden dataset monthly as new test cases.
+
+- Users adjust the confidence threshold
+- Users see AI reasoning / drivers
+- Users correct & override outputs
+- Corrections feed back into the model / dataset
+- 
+## Confidence UX Design
+
 ## Reliability Contract
 
 | Metric | Target | Measurement | Alert Threshold |
@@ -67,3 +86,5 @@ Add Negative cases test whether the AI correctly says "not the landlord's job", 
 
 ## Red-Team Findings
 *What failure mode did your partner find that you missed?*
+****
+
