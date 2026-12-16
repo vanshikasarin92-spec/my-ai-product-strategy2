@@ -90,5 +90,3 @@ Learning job (offline, not customer-facing): Can re-rank vendors weekly, tune co
 **Tools after triage:** 6 (1 killed: copying personal data into public AI tools; 3 governed; 3 kept and absorbed into the roadmap)
 **Estimated hidden spend:** ~$18 per landlord per month in value leaking out of Readyfix (legal Q&A ~$5, quote checks ~$3, tone rewrites ~$2, LTB evidence ~$4, tax summaries ~$4), plus landlords' own AI subscriptions (~$20/month each where paid). Estimates to validate in the pilot.
 
-
-**Estimated hidden spend:**
