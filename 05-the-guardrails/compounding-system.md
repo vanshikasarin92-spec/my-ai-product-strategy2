@@ -1,12 +1,5 @@
 # Compounding System Design
 
-## Feedback Loops
-
-| Loop | Input | Output | Compounds? | Status |
-|------|-------|--------|-----------|--------|
-| | | | Y/N | active / broken / missing |
-| | | | Y/N | active / broken / missing |
-| | | | Y/N | active / broken / missing |
 
 ## Feedback Loops
 
