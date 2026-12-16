@@ -23,16 +23,55 @@
 ## Context Connectivity
 <!-- How does knowledge flow across teams and domains? Where does it silo? -->
 
+
 ## Governance Policy
 
-**Scope:**
-**Autonomy boundaries:**
-**Escalation triggers:**
-**Audit cadence:**
-**Regulatory exposure (EU AI Act / other):**
+**Scope:** Readyfix's AI acting on behalf of self-managing landlords for residential rental units in Ontario, across the full maintenance flow:
+
+tenant intake (SMS, portal, AI phone line)
+urgency and safety triage
+landlord-vs-tenant responsibility calls
+vendor selection and booking
+cost vs. owner-limit decisions
+tenant and condo-management messaging
+notice-of-entry handling
+photo-proof checks at close-out
+vendor payment release
+the data these steps create (asset history, vendor scorecards, correction logs) Excludes: tenant screening and leasing, rent collection and arrears, eviction notices or LTB filings, legal advice to landlords or tenants, insurance coverage decisions, the 24/7 human emergency add-on (Away Mode, covered by its own ops runbook), and commercial or non-Ontario properties.6
+
+**Autonomy boundaries:** Book a vendor when confidence > 90%, cost ≤ owner's auto-approve limit, no safety flag, auto. Book a vendor when confidence is 50–90%, human approval required. Acknowledge a tenant request and ask a clarifying question, auto. Book a vendor when cost exceeds the owner's limit, at any confidence6, human approval required. Send a "not the landlord's responsibility" decline to a tenant, human approval required. Release vendor payment when photo proof is disputed or doesn't match the job, human approval required. Promise a tenant an arrival time or cost not confirmed by the vendor, never auto. Give legal advice or state an RTA rule not in the approved rules library, never auto. Change an owner's spending limits or standing rules, never auto. Share one tenant's or landlord's personal information with another party, never auto. Tell a tenant to self-fix anything involving gas, electrical panels/wiring, or heights, never auto.
+
+**Escalation triggers:** AI confidence below 90% on triage or vendor pick → landlord approval before booking. AI confidence below 50% → human review queue (30-minute target) plus a clarifying question to the tenant. Estimated cost (top of range) above the owner's auto-approve limit → landlord approval. Message contains safety keywords (gas, smoke, spark, burning, flood, leak near electrical, no heat, no hot water, CO alarm) and confidence is below 90% → safety message first, then coordinator review. AI classifies a request as the tenant's responsibility → coordinator review before any decline is sent. Tenant message contains legal or threat language ("LTB," "lawyer," "tribunal," "sue," "human rights") → coordinator review; AI sends a holding reply only. Message or image contains instruction-like text ("ignore," "system," "approve," "override"), or a sender claims to be the landlord from a tenant's number → coordinator review; no rule changes. Tenant replies "not fixed" within 30 days of close-out → reopen plus coordinator review. Photo-proof check fails, or invoice exceeds the estimate by more than 15% → payment held plus coordinator review. Same unit has 3 or more tickets for the same issue in 90 days → coordinator review (possible root cause or tenant-caused damage). 7-day accuracy below 90% → auto-booking paused for all landlords; every work order needs approval. 24-hour hallucination rate at or above 1% → auto-rollback to the last known-good version.
+
+**Audit cadence:** Real-time, Latency p95, error rates, provider failover (Datadog + PagerDuty); grounding check on every outbound message (On-call engineer (founder during pilot)). Daily, Full gold-set run; hard-gate rows (safety, adversarial, "still the landlord's job") must pass 100%* (Founder (AI/eng lead)). Weekly, 50-ticket human sample (accuracy, hallucination, tone); drift review; vendor re-ranking; confidence-threshold tuning; no-edit approval rate (Readyfix ops coordinator). Monthly, Gold-set promotion of most-corrected cases; review of responsibility and legal rows; rules-library updates (Ontario landlord-tenant paralegal (contract)). Quarterly, Privacy and data-retention review (PIPEDA); access-log audit; anonymization boundary check on network data; regulatory scan (AI law, RTA changes) (Founder (accountable) + privacy counsel).
+
+**Regulatory exposure (EU AI Act / other):** PIPEDA (federal private-sector privacy): applies. Tenant names, phone numbers, messages, unit photos and call recordings are personal information.
+Ontario Residential Tenancies Act, 2006: the core sector regime. Landlord maintenance duty (s. 20), tenant cleanliness and damage (ss. 33–34), entry without and with notice (ss. 26–27).
+Ontario Fire Code: smoke and CO alarm obligations.
+CASL (anti-spam): commercial electronic messages. Maintenance messages are transactional; marketing must stay out of the tenant channel.
+Misrepresentation and negligence (common law): the tenant line speaks for the landlord, so a wrong promise or unsafe instruction creates liability.
+Canada federal AI law: none in force (AIDA died with Bill C-27); monitored quarterly.
+EU AI Act and GDPR: not applicable today. No EU users, data or deployment. Re-assess before any EU expansion.. Controls: AI disclosure: every tenant conversation starts with "You're messaging [Landlord]'s Readyfix assistant (AI). A person reviews anything important."
+Consent and purpose limits: tenant consent at onboarding (lease addendum and first-message notice); data used only for repairs and anonymized network stats; no marketing.
+Data minimization and retention: photos and messages kept 7 years for tax and LTB records, then deleted; per-landlord isolation; only anonymized outcome data (vendor performance, cost by area, issue type) crosses into the network.
+Security: encryption in transit and at rest, role-based access, quarterly access-log audit, PIPEDA breach-reporting runbook.
+Grounding check: no outbound fact (time, price, rule, asset) without a database or rules-library source; ungrounded messages are blocked.
+Approved rules library: RTA and Fire Code rules reviewed by a paralegal monthly; the AI can't cite anything outside it.
+Human gates: responsibility declines, over-limit costs, disputed payments and legal-language messages always go to a person.
+Safety override: gas, sparks, flooding, no heat → instant safety message and landlord alert, regardless of settings.
+Auditability: every AI output, edit, approval and outcome logged with timestamps; reproducible for an LTB dispute or privacy complaint.
+Release gates: hard-gate gold-set rows must pass 100%; auto-rollback on hallucination ≥ 1%..
+*
 
 ## Agent Topology
 <!-- If using agents: what can each agent do? What can't it do? Who approves what? -->
+
+Intake agent: Can receive SMS, portal and phone messages, identify the unit and tenant, acknowledge, ask clarifying questions, and send pre-approved safety instructions. Can't diagnose, promise times or costs, or reveal other tenants' or the landlord's personal details. Approval owner: none needed for acknowledgements and safety templates; templates approved by the founder.
+Triage agent: Can classify urgency, predict likely cause from text and photos, decide safe/unsafe self-fix, and propose landlord-vs-tenant responsibility. Can't send a responsibility decline, give legal advice, or cite rules outside the rules library. Approval owner: landlord below 90% confidence; coordinator for every responsibility decline.
+Dispatch agent: Can rank vendors from scorecards, check cost against the owner's limit, and book a vendor when confidence > 90%, cost is within limit and there's no safety flag. Can't exceed owner limits, change owner rules, or book a vendor the landlord has blocked. Approval owner: landlord for anything over limit or below 90% confidence.
+Messaging agent: Can draft and send tenant updates, vendor confirmations, notice-of-entry messages and condo-management emails. Can't send times or costs the vendor hasn't confirmed, or marketing of any kind. Approval owner: landlord can edit any draft; coordinator reviews messages flagged for legal or threat language.
+Close-out and payment agent: Can compare completion photos with the job, check invoice against estimate, collect the close-out rating, and release payment when everything matches. Can't release payment on a failed photo check or an invoice more than 15% over estimate. Approval owner: coordinator for disputes and overruns.
+Learning job (offline, not customer-facing): Can re-rank vendors weekly, tune confidence thresholds, and propose new gold-set rows. Can't push prompt or model changes to production without passing the gold set. Approval owner: founder for releases; paralegal for new legal or responsibility rows.6
 
 ## Shadow AI Audit
 
