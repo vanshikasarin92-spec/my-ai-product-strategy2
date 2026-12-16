@@ -81,6 +81,13 @@ Landlords set how much Readyfix does on its own using the auto-approve limits pl
 | Latency (p95) | | | |
 | Drift velocity | | | |
 
+| Metric | Target | Measurement | Alert Threshold |
+|---|---|---|---|
+| Accuracy | 92% (urgency, responsibility and vendor trade all match gold label or landlord-confirmed outcome) | Gold set runs nightly and on every prompt/model change; weekly sample of 50 closed tickets scored against landlord edits and close-out labels (Braintrust/Langfuse) | < 90% on rolling 7-day sample, or any hard-gate failure (safety, adversarial, "still the landlord's job") → pause auto-booking, gold-set audit, human queue |
+| Hallucination rate | < 1% (any fact not backed by system data: vendor times, prices, asset history, RTA rules) | Automated grounding check on every outbound message and work order (each fact must trace to a DB record or the approved rules library); weekly human sample of 50 messages | ≥ 1% over 24h, or any invented legal claim or arrival time sent to a tenant → auto-rollback to last known-good version + safe templates |
+| Latency (p95) | < 2s first tenant acknowledgement; < 10s full work order with photo analysis | Continuous Datadog APM traces by model tier and provider; SMS delivery via provider webhooks; alerts through PagerDuty | Ack p95 > 3s for 10 min, work order p95 > 20s, or any emergency not acknowledged within 60s → page on-call + failover to second provider |
+| Drift velocity | < 0.5% per 4 weeks change in accuracy and landlord-edit rate | Weekly trend vs. 4-week rolling baseline, segmented by season, property type and city; watch RTA changes, vendor pool and building stock | > 1% per 4 weeks decline, or any override label above 2× baseline → gold-set audit (no model rollback) |
+
 ## HITL Architecture
 <!-- When does a human step in? What's the escalation path? -->
 
