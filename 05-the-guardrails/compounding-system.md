@@ -75,12 +75,20 @@ Learning job (offline, not customer-facing): Can re-rank vendors weekly, tune co
 
 ## Shadow AI Audit
 
-| Tool | Owner | Risk Level | Decision |
-|------|-------|-----------|----------|
-| | | H / M / L | keep / govern / kill |
-| | | H / M / L | keep / govern / kill |
-| | | H / M / L | keep / govern / kill |
 
-**Total tools found:**
-**Tools after triage:**
+| Tool | Owner | Risk Level | Decision |
+|---|---|---|---|
+| ChatGPT for "is this my responsibility under the RTA?" | Landlords | H | govern (replace with in-product responsibility panel citing the rules library) |
+| ChatGPT/Claude to rewrite drafted tenant messages in the landlord's tone | Landlords | L | keep (absorb via Preference Learning, Loop 4) |
+| ChatGPT/Gemini photo self-diagnosis before reporting | Tenants | H | govern (faster first reply with safe/unsafe self-fix guidance; never DIY gas/electrical) |
+| ChatGPT to judge "is this quote fair?" on over-limit jobs | Landlords | M | keep (absorb via local cost benchmark at approval) |
+| ChatGPT to draft N-forms, notices of entry, LTB evidence summaries | Landlords | H | govern (build LTB evidence export in Pro; no N-form drafting, legal advice out of scope) |
+| Spreadsheet/Notion repair log + AI summary for taxes | Landlords | L | keep (absorb via year-end tax package, Pro) |
+| Pasting tenant names, numbers, unit photos into public AI tools | Landlords & tenants | H | kill (in-product answers remove the need; privacy note at onboarding) |
+
+**Total tools found:** 7
+**Tools after triage:** 6 (1 killed: copying personal data into public AI tools; 3 governed; 3 kept and absorbed into the roadmap)
+**Estimated hidden spend:** ~$18 per landlord per month in value leaking out of Readyfix (legal Q&A ~$5, quote checks ~$3, tone rewrites ~$2, LTB evidence ~$4, tax summaries ~$4), plus landlords' own AI subscriptions (~$20/month each where paid). Estimates to validate in the pilot.
+
+
 **Estimated hidden spend:**
