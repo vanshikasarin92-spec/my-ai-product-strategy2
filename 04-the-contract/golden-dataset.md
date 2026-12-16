@@ -90,6 +90,13 @@ Landlords set how much Readyfix does on its own using the auto-approve limits pl
 
 ## HITL Architecture
 <!-- When does a human step in? What's the escalation path? -->
+## HITL Architecture
+
+| Component | Design |
+|---|---|
+| **Trigger: when does a human enter?** | • Confidence < 90%: landlord approves before anything books<br>• Confidence < 50%: human review queue (30-min target), tenant gets a clarifying question<br>• Cost above owner's limit: landlord approves regardless of confidence<br>• Any "not the landlord's job" decision: human-reviewed before the decline is sent (pilot)<br>• Safety flag + any uncertainty: safety message sends instantly, then human review<br>• Tenant replies "not fixed" within 30 days, or photo proof is disputed |
+| **Reviewer: who reviews?** | • **Landlord:** approvals, cost overrides, vendor choice<br>• **Readyfix coordinator (ops):** low-confidence queue, responsibility declines, photo-proof disputes, using a playbook mapped to RTA ss. 20, 33, 34<br>• **Ontario landlord-tenant paralegal:** monthly review of legal and responsibility rows in the gold set and any new rule in the rules library |
+| **Feedback loop: do corrections feed back?** | **Yes, on three cadences:**<br>• **Every correction:** edits, override labels ("wrong urgency," "wrong vendor," "cost off," "not my responsibility," "tone") and coordinator decisions are logged next to the AI's original output and the final outcome<br>• **Weekly:** close-out outcomes re-rank vendor scorecards; the confidence threshold auto-adjusts (raised if fewer than 95% of >90%-confidence jobs pass with no edits)<br>• **Monthly:** the most-corrected cases become new gold-set rows (≥ 20% edge cases, ≥ 3 adversarial), checked by the paralegal before becoming release gates |
 
 ## Red-Team Findings
 *What failure mode did your partner find that you missed?*
