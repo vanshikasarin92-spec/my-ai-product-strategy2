@@ -22,7 +22,6 @@
 
 ## Context Connectivity
 <!-- How does knowledge flow across teams and domains? Where does it silo? -->
-## Context Connectivity
 
 **How knowledge flows:**
 - **Tenant → AI → Landlord:** the tenant's text and photo become a work order; the landlord's edits and approvals flow back as corrections.
