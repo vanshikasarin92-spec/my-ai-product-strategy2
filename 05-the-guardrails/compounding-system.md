@@ -22,6 +22,31 @@
 
 ## Context Connectivity
 <!-- How does knowledge flow across teams and domains? Where does it silo? -->
+## Context Connectivity
+
+**How knowledge flows:**
+- **Tenant → AI → Landlord:** the tenant's text and photo become a work order; the landlord's edits and approvals flow back as corrections.
+- **Vendor → Network:** close-out outcomes (first-time fix, on estimate, 30-day callbacks) update shared vendor scorecards for every nearby landlord.
+- **Job → Property record:** each closed job writes to the asset history, which informs the next diagnosis on that property.
+- **Coordinator → Gold set:** low-confidence queue decisions and responsibility rulings become labelled examples.
+- **Paralegal → Rules library:** reviewed legal and responsibility rulings become the rules the AI is allowed to cite (RTA ss. 20, 33, 34).
+
+**Where it silos (gaps that block compounding):**
+1. **Corrections don't reach the model:** edits are logged but not fed into vendor ranking, thresholds or prompts (the broken Recursive Learning loop).
+2. **Coordinator decisions are free text:** notes instead of structured labels, so they can't become gold-set rows without manual rework.
+3. **Legal knowledge lives outside the product:** paralegal reviews sit in email and documents, not the rules library, so new rulings don't reach the AI until copied over.
+4. **Photo proof isn't linked to diagnosis:** completion photos aren't compared with the AI's predicted cause, so diagnosis accuracy is never measured.
+5. **Invoices are separate from estimates:** final costs sit in the payment flow, not beside the AI's estimate, so cost ranges never self-correct.
+6. **Condo management is off-platform:** condo emails happen outside Readyfix, so common-element leak patterns (building, stack, unit above) aren't captured.
+7. **Shadow AI pulls context out:** landlords and tenants take questions (RTA responsibility, quote fairness, LTB evidence) to outside AI tools, so those questions and answers never enter Readyfix's data.
+8. **Per-landlord privacy walls (by design):** tenant messages and personal data stay private to each landlord; only anonymized outcome data (vendor performance, cost by area, issue type) may cross into the network. This boundary must be explicit in the data model, not left to chance.
+
+**Fixes that connect the silos:**
+- One structured correction record for every edit, label and outcome (closes 1, 2).
+- Rules library as the single source for legal rulings, updated in-product by the paralegal (closes 3).
+- Store photo proof, final invoice and AI prediction on the same job record (closes 4, 5).
+- Condo-management email threading inside Readyfix (closes 6).
+- In-product responsibility panel, cost benchmark and LTB export to bring shadow-AI questions back inside (closes 7).
 
 
 ## Governance Policy
