@@ -45,22 +45,27 @@
 ## Board Pitch
 
 **Thesis (1 sentence):**
+Readyfix can take self-managing Ontario landlords off repair duty by running the job from tenant text to paid vendor, within rules the owner sets, and we will prove they'll pay before we automate it.
 
 **The case:**
-1. Why now:
-2. What's defensible:
-3. The economics:
+1. Why now: AI can now triage a repair text and photo for cents, while the landlord tools we compare against mostly record repairs and leave the coordination to the owner. Guardian Landlord already offers AI triage, so the window to build Ontario depth and local vendor supply is narrow.
+2. What's defensible: Not the model. It's the tenant text line, RTA-aware workflows, owner spending limits, pay-on-proof, per-property repair history and outcome-based vendor ratings. This is still a plan: the flywheel scores 12/20 and depends on local density.
+3. The economics: $12/unit/month, or $48 for a 4-unit landlord, at an estimated 82% gross margin ($8.56 cost to serve). Gross profit is about $39 per landlord per month, versus about $11 for record-keeping software. These are pre-pilot estimates, exclude acquisition cost, and do not hold for 1-unit landlords without per-job pricing or a minimum.
 
 **The risks:**
-1. Trust / failure modes:
-2. Scale / governance:
-3. Competitive:
+1. Trust / failure modes: Unsafe self-fix advice or a wrong responsibility call. Controls: no self-fix for gas, electrical or heights; safety flags never auto-book; responsibility declines are human-reviewed; safety and adversarial tests must pass 100%.
+2. Scale / governance: Coordinator time may grow with volume, and corrections don't yet feed back into the product. Controls: track minutes per work order, keep one structured correction record, review sensitive corrections before use, and pause auto-booking if accuracy falls below 90%.
+3. Competitive: Guardian Landlord could enter Ontario, HomeStars could add a landlord mode, and Google could connect Gemini triage to its local vendors. Response: own the tenant channel and win vendor density in one area first.
 
 **The ask:**
+$15,000 for a capped 12-week concierge pilot in one GTA area (80–100 units). We continue only if all five pass: ≥30% paid conversion, ≥70% of work orders approved without edits, ≥3 vetted vendors per trade, ≥1 repair per unit per quarter, and zero unsafe advice. We will also report landlord time per repair and cost to serve. Passing unlocks the pay-on-proof and auto-booking build (Horizon 2).
 
 ## M1 Baseline vs. Now
 *Your 3-sentence AI strategy from Module 1 vs. what you'd say now:*
 
 **M1 baseline:**
+Ontario landlords with 1–10 units will pay a per-unit subscription for an AI that handles maintenance from tenant text to paid vendor within their spending rules. The AI acts as a delegated agent, and a person steps in only when something crosses a limit. The advantage comes from held payments, property history and a trusted local vendor network.
 
 **Now:**
+We start with a paid concierge pilot in one GTA area, where AI drafts and people check, to test demand, vendor supply and safety before automating. Autonomy is earned through confidence thresholds, human gates and release tests. The moat is local vendor density and Ontario-specific workflow, not the model.
+
