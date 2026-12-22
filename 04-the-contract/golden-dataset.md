@@ -2,15 +2,6 @@
 
 ## Golden Dataset Spec
 
-| # | Input | Expected Output | Edge Case? | Judge Type |
-|---|-------|----------------|-----------|-----------|
-| 1 | | | Y/N | rule / LLM |
-| 2 | | | Y/N | rule / LLM |
-| 3 | | | Y/N | rule / LLM |
-| 4 | | | Y/N | rule / LLM |
-| 5 | | | Y/N | rule / LLM |
-Golden Dataset, Module 4
-
 Golden Dataset, Module 4
 
 Test cases:
@@ -73,13 +64,6 @@ Landlords set how much Readyfix does on its own using the auto-approve limits pl
 ## Confidence UX Design
 
 ## Reliability Contract
-
-| Metric | Target | Measurement | Alert Threshold |
-|--------|--------|-------------|-----------------|
-| Accuracy | | | |
-| Hallucination rate | | | |
-| Latency (p95) | | | |
-| Drift velocity | | | |
 
 | Metric | Target | Measurement | Alert Threshold |
 |---|---|---|---|
