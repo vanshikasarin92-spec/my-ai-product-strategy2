@@ -74,7 +74,6 @@ Landlords set how much Readyfix does on its own using the auto-approve limits pl
 
 ## HITL Architecture
 <!-- When does a human step in? What's the escalation path? -->
-## HITL Architecture
 
 | Component | Design |
 |---|---|
